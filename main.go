@@ -49,11 +49,7 @@ func handleGetProduct(
 	}
 
 	p := products[0]
-	return &mcp.CallToolResult{
-		Content: []mcp.Content{
-			&mcp.TextContent{Text: fmt.Sprintf("%s: %s (%.2f €)", p.SKU, p.Name, p.Price)},
-		},
-	}, GetProductOutput{Product: p}, nil
+	return &mcp.CallToolResult{}, GetProductOutput{Product: p}, nil
 }
 
 func handleSearchProducts(
@@ -75,11 +71,7 @@ func handleSearchProducts(
 		lines[i] = fmt.Sprintf("- %s: %s (%.2f €)", p.SKU, p.Name, p.Price)
 	}
 
-	return &mcp.CallToolResult{
-		Content: []mcp.Content{
-			&mcp.TextContent{Text: fmt.Sprintf("Found %d product(s):\n%s", len(products), strings.Join(lines, "\n"))},
-		},
-	}, SearchProductsOutput{Products: products, Count: len(products)}, nil
+	return &mcp.CallToolResult{}, SearchProductsOutput{Products: products, Count: len(products)}, nil
 }
 
 func main() {
